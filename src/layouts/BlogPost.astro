@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Comments from '../components/Comments.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import { categoryUrl, type Post, postUrl, readingMinutes, tagUrl } from '../lib/posts';
+import { categoryUrl, isRemoteImage, type Post, postUrl, readingMinutes, tagUrl } from '../lib/posts';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -50,7 +50,11 @@ const minutes = readingMinutes(post.body);
 		{
 			heroImage && (
 				<div class="hero">
-					<Image src={heroImage} width={1040} alt="" loading="eager" data-pagefind-meta="image[src]" />
+					{isRemoteImage(heroImage) ? (
+						<img src={heroImage} alt="" loading="eager" decoding="async" data-pagefind-meta="image[src]" />
+					) : (
+						<Image src={heroImage} width={1040} alt="" loading="eager" data-pagefind-meta="image[src]" />
+					)}
 				</div>
 			)
 		}

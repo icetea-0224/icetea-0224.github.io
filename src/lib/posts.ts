@@ -18,6 +18,15 @@ export function toSlug(name: string): string {
 		.replace(/^-|-$/g, '');
 }
 
+/**
+ * 대표 이미지가 바깥 주소(https://...)인지.
+ * 글 관리 화면에서 이미지 주소를 붙여 넣으면 Astro 는 그 값을 문자열 그대로 넘긴다.
+ * 이런 이미지는 Astro 가 줄이지 못하므로 <img> 로 그대로 쓴다.
+ */
+export function isRemoteImage(image: unknown): image is string {
+	return typeof image === 'string';
+}
+
 export function postUrl(post: Post): string {
 	return `/blog/${post.id}/`;
 }
