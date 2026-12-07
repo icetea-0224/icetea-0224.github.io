@@ -1,0 +1,13 @@
+---
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="전체 글" description={`글 ${posts.length}개`}>
+	<h1 class="page-title">전체 글</h1>
+	<p class="page-lead">글 {posts.length}개</p>
+	<PostList posts={posts} />
+</BaseLayout>

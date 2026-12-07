@@ -1,0 +1,56 @@
+---
+import PostList from '../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_INTRO, SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categoryUrl, getPosts, groupByCategory } from '../lib/posts';
+
+const posts = await getPosts();
+const recent = posts.slice(0, 10);
+const categories = groupByCategory(posts);
+---
+
+<BaseLayout description={SITE_DESCRIPTION}>
+	<section class="hero">
+		<h1>{SITE_TITLE}</h1>
+		{SITE_INTRO && <p>{SITE_INTRO}</p>}
+		{
+			categories.length > 0 && (
+				<ul class="chips">
+					{categories.map((c) => (
+						<li>
+							<a class="chip" href={categoryUrl(c.name)}>
+								{c.name} <span class="count">{c.posts.length}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</section>
+
+	<h2 class="section-title">최근 글</h2>
+	<PostList posts={recent} />
+	{posts.length > recent.length && <p class="more"><a href="/blog/">전체 글 보기 →</a></p>}
+</BaseLayout>
+
+<style>
+	.hero {
+		margin-bottom: 2.5rem;
+	}
+	.hero h1 {
+		margin: 0 0 0.5rem;
+	}
+	.hero p {
+		color: var(--muted);
+		font-size: 1.05rem;
+	}
+	.section-title {
+		margin: 0 0 1rem;
+		font-size: 1.15rem;
+		color: var(--muted);
+	}
+	.more {
+		margin-top: 1.5rem;
+		text-align: right;
+	}
+</style>

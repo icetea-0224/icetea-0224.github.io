@@ -1,0 +1,16 @@
+---
+// 소개 페이지. 내용은 src/content/pages/about.md (글 관리 화면의 '페이지 > 소개')
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const page = await getEntry('pages', 'about');
+if (!page) throw new Error('src/content/pages/about.md 가 없습니다.');
+const { Content } = await render(page);
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+	<h1 class="page-title">{page.data.title}</h1>
+	<div class="prose">
+		<Content />
+	</div>
+</BaseLayout>

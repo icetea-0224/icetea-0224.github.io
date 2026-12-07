@@ -1,0 +1,54 @@
+---
+// 사이트 안 검색. 검색 색인은 빌드 뒤 pagefind 가 dist/pagefind 에 만든다.
+// 그래서 개발 서버(npm run dev)에서는 검색이 안 되고, npm run build && npm run preview 로 확인한다.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="검색" description="블로그 글 검색">
+	<link slot="head" href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+	<h1 class="page-title">검색</h1>
+	<div id="search"></div>
+	<p id="search-unavailable" class="page-lead" hidden>
+		검색 색인이 없습니다. 개발 서버에서는 검색이 안 되고, 빌드한 사이트에서만 됩니다.
+	</p>
+</BaseLayout>
+
+<script is:inline>
+	(() => {
+		const show = () => {
+			// @ts-ignore
+			const ui = new PagefindUI({
+				element: '#search',
+				showSubResults: true,
+				showImages: false,
+				autofocus: true,
+				translations: { placeholder: '검색어를 입력하세요', zero_results: '[SEARCH_TERM] 에 맞는 글이 없습니다' },
+			});
+			const q = new URLSearchParams(location.search).get('q');
+			if (q) ui.triggerSearch(q);
+		};
+		const script = document.createElement('script');
+		script.src = '/pagefind/pagefind-ui.js';
+		script.onload = show;
+		script.onerror = () => {
+			document.getElementById('search-unavailable').hidden = false;
+		};
+		document.head.appendChild(script);
+	})();
+</script>
+
+<style is:global>
+	#search {
+		--pagefind-ui-scale: 0.9;
+		--pagefind-ui-primary: var(--accent);
+		--pagefind-ui-text: var(--text);
+		--pagefind-ui-background: var(--bg);
+		--pagefind-ui-border: var(--line);
+		--pagefind-ui-tag: var(--bg-soft);
+		--pagefind-ui-font: var(--font-sans);
+	}
+	#search mark {
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+</style>

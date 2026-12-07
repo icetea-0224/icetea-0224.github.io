@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categoryUrl, getPosts, groupByCategory } from '../../lib/posts';
+
+const posts = await getPosts();
+const categories = groupByCategory(posts);
+const uncategorized = posts.filter((p) => !p.data.category?.trim()).length;
+---
+
+<BaseLayout title="카테고리" description="카테고리별로 글 모아 보기">
+	<h1 class="page-title">카테고리</h1>
+	{categories.length === 0 && <p class="page-lead">아직 카테고리가 없습니다.</p>}
+	<ul class="list">
+		{
+			categories.map((c) => (
+				<li>
+					<a href={categoryUrl(c.name)}>{c.name}</a>
+					<span class="count">{c.posts.length}</span>
+				</li>
+			))
+		}
+	</ul>
+	{uncategorized > 0 && <p class="page-lead">카테고리 없는 글 {uncategorized}개</p>}
+</BaseLayout>
+
+<style>
+	.list {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1.5rem;
+		border-top: 1px solid var(--line);
+	}
+	.list li {
+		display: flex;
+		justify-content: space-between;
+		padding: 0.85rem 0.25rem;
+		border-bottom: 1px solid var(--line);
+		margin: 0;
+	}
+	.list a {
+		font-weight: 600;
+		color: var(--text-strong);
+	}
+	.count {
+		color: var(--muted);
+	}
+</style>

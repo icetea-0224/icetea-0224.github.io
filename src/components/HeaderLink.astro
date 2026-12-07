@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+
+const { href, class: className, ...props } = Astro.props;
+// 지금 보고 있는 메뉴 표시: /blog/ 아래 글을 볼 때도 '글' 메뉴가 켜진다
+const first = (path: string) => path.split('/').filter(Boolean)[0] ?? '';
+const isActive = first(Astro.url.pathname) === first(String(href));
+---
+
+<a href={href} class:list={[className, { active: isActive }]} {...props}>
+	<slot />
+</a>
+
+<style>
+	a {
+		display: inline-block;
+		padding: 0.4rem 0.65rem;
+		border-radius: 8px;
+		color: var(--muted);
+		font-weight: 500;
+		white-space: nowrap;
+	}
+	a:hover {
+		color: var(--text-strong);
+		background: var(--bg-soft);
+		text-decoration: none;
+	}
+	a.active {
+		color: var(--text-strong);
+		font-weight: 700;
+	}
+	@media (max-width: 560px) {
+		a {
+			padding: 0.4rem 0.45rem;
+			font-size: 0.95rem;
+		}
+	}
+</style>

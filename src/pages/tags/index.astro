@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, groupByTag, tagUrl } from '../../lib/posts';
+
+const tags = groupByTag(await getPosts());
+---
+
+<BaseLayout title="태그" description="태그별로 글 모아 보기">
+	<h1 class="page-title">태그</h1>
+	{tags.length === 0 && <p class="page-lead">아직 태그가 없습니다.</p>}
+	<ul class="chips">
+		{
+			tags.map((t) => (
+				<li>
+					<a class="chip" href={tagUrl(t.name)}>
+						#{t.name} <span class="count">{t.posts.length}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>

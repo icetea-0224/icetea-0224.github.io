@@ -1,0 +1,51 @@
+---
+// giscus 댓글. 댓글은 이 저장소의 GitHub Discussions 에 쌓인다.
+// consts.ts 의 GISCUS.repoId · categoryId 가 채워져야 보인다.
+import { GISCUS } from '../consts';
+
+const enabled = Boolean(GISCUS.repoId && GISCUS.categoryId);
+---
+
+{
+	enabled && (
+		<section class="comments" aria-label="댓글">
+			<div id="giscus" data-repo={GISCUS.repo} data-repo-id={GISCUS.repoId} data-category={GISCUS.category} data-category-id={GISCUS.categoryId} />
+		</section>
+	)
+}
+
+<script>
+	// 지금 화면 색(밝음/어두움)에 맞춰 giscus 를 붙인다
+	const holder = document.getElementById('giscus');
+	if (holder) {
+		const d = holder.dataset;
+		const script = document.createElement('script');
+		script.src = 'https://giscus.app/client.js';
+		script.async = true;
+		script.crossOrigin = 'anonymous';
+		const attrs: Record<string, string> = {
+			'data-repo': d.repo ?? '',
+			'data-repo-id': d.repoId ?? '',
+			'data-category': d.category ?? '',
+			'data-category-id': d.categoryId ?? '',
+			'data-mapping': 'pathname',
+			'data-strict': '1',
+			'data-reactions-enabled': '1',
+			'data-emit-metadata': '0',
+			'data-input-position': 'top',
+			'data-theme': document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+			'data-lang': 'ko',
+			'data-loading': 'lazy',
+		};
+		for (const [key, value] of Object.entries(attrs)) script.setAttribute(key, value);
+		holder.appendChild(script);
+	}
+</script>
+
+<style>
+	.comments {
+		margin-top: 3rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--line);
+	}
+</style>

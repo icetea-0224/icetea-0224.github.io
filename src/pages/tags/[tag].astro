@@ -1,0 +1,20 @@
+---
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Group, getPosts, groupByTag } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	return groupByTag(await getPosts()).map((group) => ({
+		params: { tag: group.slug },
+		props: { group },
+	}));
+}
+
+const { group } = Astro.props as { group: Group };
+---
+
+<BaseLayout title={`#${group.name}`} description={`'${group.name}' 태그가 붙은 글 ${group.posts.length}개`}>
+	<h1 class="page-title">#{group.name}</h1>
+	<p class="page-lead">글 {group.posts.length}개 · <a href="/tags/">모든 태그</a></p>
+	<PostList posts={group.posts} />
+</BaseLayout>
