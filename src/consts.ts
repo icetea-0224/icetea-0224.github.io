@@ -14,7 +14,7 @@ export const TIME_ZONE = 'Asia/Seoul';
 // 값은 https://giscus.app/ko 에서 저장소를 넣으면 나온다.
 export const GISCUS = {
 	repo: 'icetea-0224/icetea-0224.github.io',
-	repoId: '',
+	repoId: 'R_kgDOWJwabQ',
 	category: 'Announcements',
-	categoryId: '',
+	categoryId: 'DIC_kwDOWJwabc4DM3Ud',
 };
